@@ -1,0 +1,59 @@
+C:\lol_prediction\src\evaluate.py:123: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  piv = piv.loc[piv.mean(1).sort_values().index]
+
+[실험 1] 시점별 평균 정확도
+ model  gold_rule    gru  logreg   lstm    mlp
+T                                            
+5          0.633  0.629   0.639  0.628  0.641
+10         0.701  0.713   0.720  0.711  0.717
+15         0.758  0.764   0.769  0.763  0.763
+20         0.778  0.770   0.773  0.769  0.768
+25         0.797  0.802   0.809  0.797  0.803
+
+[실험 2] 흐름의 가치 (LSTM vs MLP)
+                lstm    mlp    n  lstm-mlp
+T  group                                 
+5  격차 벌어지는 중  0.623  0.635  734    -0.012
+10 격차 벌어지는 중  0.741  0.731  594     0.010
+   격차 좁혀지는 중  0.650  0.693  140    -0.043
+15 격차 벌어지는 중  0.810  0.813  611    -0.003
+   격차 좁혀지는 중  0.520  0.569  123    -0.049
+20 격차 벌어지는 중  0.779  0.781  471    -0.002
+   격차 좁혀지는 중  0.638  0.638  138     0.000
+25 격차 벌어지는 중  0.824  0.824  353     0.000
+   격차 좁혀지는 중  0.627  0.637  102    -0.010
+
+[실험 3] 시점별 상위 3개 변수 (LSTM)
+  T     feature  acc_drop
+ 5   gold_diff    0.0283
+ 5   kill_diff    0.0272
+ 5     xp_diff    0.0063
+10   gold_diff    0.0796
+10     xp_diff    0.0169
+10 dragon_diff    0.0139
+15   gold_diff    0.0474
+15 dragon_diff    0.0136
+15   kill_diff    0.0123
+20   gold_diff    0.0562
+20 dragon_diff    0.0348
+20     xp_diff    0.0181
+25   gold_diff    0.0655
+25     xp_diff    0.0369
+25 dragon_diff    0.0167
+
+[실험 4] 15분 골드 우세 팀 기준: 승리 vs 역전패 평균 (앞선 팀 − 상대)
+ group              앞선 팀 승리      역전패
+n                  3711.00  1171.00
+gold_diff@15       3936.45  1869.36
+xp_diff@15         3194.24  1351.76
+cs_diff@15           37.94    19.06
+kill_diff@15          6.71     2.94
+dragon_diff@15        0.66     0.03
+herald_diff@15        0.00     0.00
+grub_diff@15          0.65     0.28
+tower_diff@15         1.03     0.51
+first_blood@15        0.23     0.12
+first_tower@15        0.58     0.37
+gold_trend_10to15  2267.08   974.03
+
+[실험 5] 실시간 승률 그래프: C:\lol_prediction\results\realtime_KR_8053663931.png

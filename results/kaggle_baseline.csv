@@ -1,0 +1,5 @@
+,acc,acc,auc,auc
+,mean,std,mean,std
+model,,,,
+gold_rule,0.7233,0.0095,0.8007,0.0109
+logreg,0.7341,0.0086,0.8099,0.0085

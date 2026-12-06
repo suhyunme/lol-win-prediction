@@ -1,0 +1,39 @@
+# LSTM 기반 LoL 승패 예측 프로젝트 설정
+# Riot API 키는 여기에 쓰지 말고 환경 변수 RIOT_API_KEY 로 설정한다.
+
+collect:
+  platform: kr            # 플레이어 목록 (league-v4)
+  region: asia            # 경기/타임라인 (match-v5)
+  queue: RANKED_SOLO_5x5
+  queue_id: 420
+  tiers:                  # (tier, division) 목록. 마스터 이상은 division 없이 tier만
+    - [DIAMOND, I]
+    - [MASTER, null]
+  max_players: 400        # 목록에서 사용할 최대 플레이어 수
+  matches_per_player: 20
+  target_matches: 5000
+  raw_dir: data/raw
+
+features:
+  raw_dir: data/raw
+  out_path: data/processed/sequences.npz
+  min_minutes: 15         # 15분 이전에 끝난 경기(다시하기 등) 제외
+  max_minutes: 60
+
+kaggle:
+  csv_path: data/kaggle/high_diamond_ranked_10min.csv
+
+train:
+  data_path: data/processed/sequences.npz
+  T_list: [5, 10, 15, 20, 25]
+  models: [gold_rule, logreg, mlp, lstm, gru]
+  seeds: [0, 1, 2]
+  split: [0.70, 0.15, 0.15]
+  batch_size: 128
+  epochs: 100
+  patience: 10
+  lr: 0.001
+  hidden: 64
+  layers: 2
+  dropout: 0.2
+  results_dir: results
